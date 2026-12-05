@@ -324,13 +324,14 @@
             .whatsapp-float { bottom: 20px; left: 20px; width: 54px; height: 54px; }
         }
     </style>
-    <script src="/meta-pixel.js"></script>
+    <script src="/meta-pixel.js" defer></script>
     <script type="application/ld+json">
     {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "צריך להתקין משהו?", "acceptedAnswer": {"@type": "Answer", "text": "לא. המערכת עובדת בדפדפן, במחשב ובטלפון. גם האורחים לא מתקינים כלום: הכל קורה בוואטסאפ שכבר יש להם."}}, {"@type": "Question", "name": "אפשר להשתמש רק בחלק מהמערכת?", "acceptedAnswer": {"@type": "Answer", "text": "כן. שיבוץ הצוות וההושבה עובדים גם בלי אישורי ההגעה, ואישורי ההגעה עובדים גם בלי שיבוץ הצוות."}}, {"@type": "Question", "name": "מי רואה את פרטי האורחים?", "acceptedAnswer": {"@type": "Answer", "text": "הזוג ואנחנו. למלצרים ולמנהל המשמרת אין גישה למספרי הטלפון של האורחים, ופרטי האורחים נמחקים 60 יום אחרי האירוע."}}, {"@type": "Question", "name": "נשלחות הודעות בשבת?", "acceptedAnswer": {"@type": "Answer", "text": "לא. בשבת ובחגים לא נשלחות הודעות, וגם לא בערב שבת וערב חג מהשעה ארבע אחר הצהריים."}}, {"@type": "Question", "name": "כמה זה עולה?", "acceptedAnswer": {"@type": "Answer", "text": "זה תלוי בהיקף ובמספר האירועים. אחרי שיחת ההיכרות נשלח לכם הצעה מדויקת."}}]}
     </script>
     <script type="application/ld+json">
-    [{"@context": "https://schema.org", "@type": "Service", "name": "מערכת לאולמות ולגני אירועים", "serviceType": "מערכת לניהול אירועים באולמות", "provider": {"@type": "ProfessionalService", "name": "Event Concierge", "url": "https://eventconcierge.org/"}, "areaServed": {"@type": "Country", "name": "ישראל"}, "url": "https://eventconcierge.org/venues/"}, {"@context": "https://schema.org", "@type": "WebPage", "url": "https://eventconcierge.org/venues/", "inLanguage": "he", "dateModified": "2026-12-04"}]
+    [{"@context": "https://schema.org", "@type": "Service", "name": "מערכת לאולמות ולגני אירועים", "serviceType": "מערכת לניהול אירועים באולמות", "provider": {"@type": "ProfessionalService", "@id": "https://eventconcierge.org/#business", "name": "Event Concierge", "url": "https://eventconcierge.org/"}, "areaServed": {"@type": "Country", "name": "ישראל"}, "url": "https://eventconcierge.org/venues/"}, {"@context": "https://schema.org", "@type": "WebPage", "url": "https://eventconcierge.org/venues/", "inLanguage": "he", "dateModified": "2026-12-04"}]
     </script>
+<style>@media (max-width:860px){footer a{display:inline-block;padding:10px 4px;font-size:15px}}</style>
 </head>
 <body>
 
@@ -361,7 +362,7 @@
     <figure class="photo-band">
         <picture>
             <source type="image/webp" srcset="/img/seating-640w.webp 640w, /img/seating-1024w.webp 1024w, /img/seating-1920w.webp 1920w" sizes="100vw">
-            <img src="/img/seating-1024w.jpg" srcset="/img/seating-640w.jpg 640w, /img/seating-1024w.jpg 1024w, /img/seating-1920w.jpg 1920w" sizes="100vw" alt="שולחנות ערוכים באולם אירועים" loading="lazy" width="1920" height="1280">
+            <img src="/img/seating-1024w.jpg" srcset="/img/seating-640w.jpg 640w, /img/seating-1024w.jpg 1024w, /img/seating-1920w.jpg 1920w" sizes="100vw" alt="שולחנות ערוכים באולם אירועים" fetchpriority="high" width="1920" height="1280">
         </picture>
     </figure>
 
