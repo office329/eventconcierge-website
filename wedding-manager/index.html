@@ -266,6 +266,26 @@
             filter: brightness(1.1);
         }
         .contact-form button:disabled { opacity: .6; cursor: default; transform: none; }
+        .hero-form { max-width: 440px; padding: 26px 26px 22px; margin-top: 6px; }
+        .hero-form input { margin-bottom: 14px; padding: 14px; }
+        .hero-form button { padding: 14px 24px; }
+        .hero-form-title { margin: 0 0 14px; color: var(--accent-gold-bright); font-weight: 600; text-align: center; }
+        .mobile-cta { display: none; }
+        @media (max-width: 768px) {
+            .mobile-cta {
+                display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 1001;
+                background: var(--primary-dark); border-top: 1px solid var(--glass-border);
+                padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); gap: 10px;
+            }
+            .mobile-cta a {
+                flex: 1; text-align: center; padding: 13px 8px; border-radius: 8px;
+                font-weight: 600; text-decoration: none; font-size: 1.02em;
+            }
+            .mobile-cta-wa { background: linear-gradient(135deg, #C89B6F, #A97C52); color: var(--primary-dark); }
+            .mobile-cta-call { border: 1.5px solid var(--accent-gold); color: var(--accent-gold); }
+            .whatsapp-float { display: none; }
+            body { padding-bottom: 76px; }
+        }
         .or-whatsapp { margin-top: 26px; font-size: .98em; color: #bbb; }
         .or-whatsapp a { color: var(--accent-gold); }
 
@@ -376,12 +396,26 @@
     <header class="hero">
         <div class="container">
             <p class="eyebrow">ניהול האירוע</p>
-            <h1>מנהל אירוע צמוד ליום שלכם.<br><em>אתם חתן וכלה כל הערב.</em></h1>
+            <h1>ניהול אירוע לחתונה: מנהל צמוד ליום שלכם.<br><em>אתם חתן וכלה כל הערב.</em></h1>
             <p class="lead">
                 מהאורח הראשון שחונה ועד אחרון הרוקדים, כל ספק, כל שאלה וכל שינוי
                 בלוח הזמנים מגיעים אלינו. אתם מארחים.
             </p>
-            <a href="#contact" class="btn">בואו נבדוק אם התאריך שלכם פנוי</a>
+            <!-- Short form in the first screen (2026-12-19): paid clicks land here,
+                 and the only form was at the very bottom of a long page. Same API,
+                 same lead table, source "management"; the full form stays below. -->
+            <div class="contact-form hero-form">
+                <form class="lead-form" method="POST" name="leads-hero" data-label="manager_hero_form">
+                    <p style="display:none" aria-hidden="true"><label>Don't fill this out: <input name="honeypot" tabindex="-1" autocomplete="off"></label></p>
+                    <input type="hidden" name="source" value="management">
+                    <p class="hero-form-title">בואו נבדוק אם התאריך שלכם פנוי</p>
+                    <input type="text" name="name" placeholder="שם" aria-label="הזן שם" autocomplete="name" required>
+                    <input type="tel" name="phone" class="js-phone" placeholder="טלפון (10 ספרות)" aria-label="הזן מספר טלפון ליצירת קשר בן 10 ספרות" autocomplete="tel" inputmode="numeric" pattern="0(5[0-9]|7[0-9])[0-9]{7}|0[2-489][0-9]{7}" maxlength="10" minlength="9" title="מספר טלפון ישראלי, למשל 0541234567" required>
+                    <div class="js-phone-error" style="color:#f44336; font-size:0.85em; margin-top:-10px; margin-bottom:12px; display:none;">אנא הזינו מספר טלפון תקני בן 10 ספרות</div>
+                    <button type="submit" class="js-submit">שלחו ונחזור אליכם</button>
+                    <div class="js-status" style="display:none; margin-top:14px; text-align:center;"></div>
+                </form>
+            </div>
         </div>
     </header>
 
@@ -576,21 +610,21 @@
                 השאירו פרטים ונחזור אליכם בוואטסאפ או בטלפון לשיחה קצרה. היא חינם ולא מחייבת.
             </p>
             <div class="contact-form">
-                <form id="contactForm" method="POST" name="leads">
+                <form id="contactForm" class="lead-form" method="POST" name="leads" data-label="manager_form">
                     <p style="display:none" aria-hidden="true"><label>Don't fill this out: <input name="honeypot" tabindex="-1" autocomplete="off"></label></p>
 
                     <!-- Tells the API which page produced the lead (server.js LEAD_SOURCES). -->
                     <input type="hidden" name="source" value="management">
 
                     <input type="text" name="name" placeholder="שם מלא" aria-label="הזן שם מלא" required>
-                    <input type="tel" name="phone" id="phoneInput" placeholder="טלפון ליצירת קשר (10 ספרות)" aria-label="הזן מספר טלפון ליצירת קשר בן 10 ספרות" pattern="0(5[0-9]|7[0-9])[0-9]{7}|0[2-489][0-9]{7}" maxlength="10" minlength="9" title="מספר טלפון ישראלי, למשל 0541234567" required>
-                    <div id="phoneError" style="color:#f44336; font-size:0.85em; margin-top:-14px; margin-bottom:14px; display:none;">אנא הזינו מספר טלפון תקני בן 10 ספרות</div>
+                    <input type="tel" name="phone" id="phoneInput" class="js-phone" placeholder="טלפון ליצירת קשר (10 ספרות)" aria-label="הזן מספר טלפון ליצירת קשר בן 10 ספרות" pattern="0(5[0-9]|7[0-9])[0-9]{7}|0[2-489][0-9]{7}" maxlength="10" minlength="9" title="מספר טלפון ישראלי, למשל 0541234567" required>
+                    <div id="phoneError" class="js-phone-error" style="color:#f44336; font-size:0.85em; margin-top:-14px; margin-bottom:14px; display:none;">אנא הזינו מספר טלפון תקני בן 10 ספרות</div>
 
                     <label class="field-label" for="eventDate">תאריך האירוע <span style="opacity:.7">(אם כבר ידוע)</span></label>
                     <input type="date" name="eventDate" id="eventDate" aria-label="תאריך האירוע, אם כבר ידוע">
 
-                    <button type="submit" id="submitBtn">שליחת פרטים</button>
-                    <div id="formStatus" style="display:none; margin-top:18px; text-align:center;"></div>
+                    <button type="submit" id="submitBtn" class="js-submit">שליחת פרטים</button>
+                    <div id="formStatus" class="js-status" style="display:none; margin-top:18px; text-align:center;"></div>
                 </form>
             </div>
             <p class="or-whatsapp">
@@ -604,6 +638,13 @@
 <a href="https://wa.me/972549964940?text=היי%20Event%20Concierge,%20הגעתי%20דרך%20עמוד%20ניהול%20האירוע%20ואשמח%20לפרטים" class="whatsapp-float" target="_blank" rel="noopener" aria-label="שלח הודעת וואטסאפ">
     <svg style="width: 35px; height: 35px; fill: white;" viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 54 81.2 54.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-5.6-2.8-23.5-8.6-44.8-27.6-16.6-14.8-27.8-33.1-31.1-38.6-3.2-5.6-.3-8.6 2.5-11.4 2.5-2.5 5.6-6.5 8.3-9.7 2.8-3.2 3.7-5.6 5.6-9.3 1.9-3.7 1-7-1-9.7-1-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 13.2 5.8 23.5 9.2 31.5 11.8 13.3 4.2 25.4 3.6 35 2.2 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
 </a>
+
+<!-- Phones only (2026-12-19): a fixed bar so WhatsApp and a call are always one tap away.
+     The WhatsApp link is caught by the document click listener below (code + conversion). -->
+<div class="mobile-cta" aria-label="יצירת קשר מהירה">
+    <a href="https://wa.me/972549964940?text=היי%20Event%20Concierge,%20הגעתי%20דרך%20עמוד%20ניהול%20האירוע%20ואשמח%20לפרטים" class="mobile-cta-wa" target="_blank" rel="noopener">וואטסאפ</a>
+    <a href="tel:+972549964940" class="mobile-cta-call">התקשרו אלינו</a>
+</div>
 
 <footer>
     <div class="container">
@@ -634,11 +675,13 @@
         }
 
     (function () {
-        const contactForm = document.getElementById('contactForm');
-        const submitBtn = document.getElementById('submitBtn');
-        const formStatus = document.getElementById('formStatus');
-        const phoneInput = document.getElementById('phoneInput');
-        const phoneError = document.getElementById('phoneError');
+        // One handler for both forms (hero + bottom), 2026-12-19.
+        document.querySelectorAll('form.lead-form').forEach(function (contactForm) {
+        const submitBtn = contactForm.querySelector('.js-submit');
+        const formStatus = contactForm.querySelector('.js-status');
+        const phoneInput = contactForm.querySelector('.js-phone');
+        const phoneError = contactForm.querySelector('.js-phone-error');
+        const btnText = submitBtn.textContent;
 
         phoneInput.addEventListener('input', function () {
             this.value = this.value.replace(/\D/g, '');
@@ -686,7 +729,7 @@
                 if (leadStored && typeof gtag === 'function') {
                     gtag('event', 'generate_lead', {
                         event_category: 'contact',
-                        event_label: 'manager_form',
+                        event_label: contactForm.dataset.label || 'manager_form',
                         method: 'form',
                         currency: 'ILS',
                         value: 1
@@ -702,8 +745,16 @@
                 // Never leave them at a dead end — the WhatsApp number always works.
                 formStatus.innerHTML = 'לא הצלחנו לשלוח את הפרטים. אפשר לכתוב לנו ישירות ב<a href="https://wa.me/972549964940" style="color:var(--accent-gold); text-decoration:underline;">וואטסאפ</a>.';
                 submitBtn.disabled = false;
-                submitBtn.textContent = 'שליחת פרטים';
+                submitBtn.textContent = btnText;
             }
+        });
+        });
+
+        // A tap on the call button is a contact too (GA4 only, not an Ads conversion).
+        document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
+            a.addEventListener('click', function () {
+                if (typeof gtag === 'function') gtag('event', 'contact_call', { event_category: 'contact', event_label: 'call_click', method: 'phone' });
+            });
         });
 
         // ⚠ Delegated from document, not querySelectorAll on load: the WhatsApp
