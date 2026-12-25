@@ -1080,7 +1080,8 @@
                     });
                 }
                 formStatus.style.color = '#4CAF50';
-                formStatus.textContent = 'הפרטים נשלחו בהצלחה! נחזור אליכם בהקדם.';
+                formStatus.innerHTML = 'תודה! קיבלנו את הפרטים, ונחזור אליכם בוואטסאפ או בטלפון.'
+                    + '<a href="https://wa.me/972549964940?text=היי%20Event%20Concierge,%20השארתי%20פרטים%20באתר%20ואשמח%20לדבר" target="_blank" rel="noopener" style="display:block; margin-top:14px; padding:12px; border:1.5px solid var(--accent-gold); border-radius:8px; color:var(--accent-gold); text-decoration:none; font-weight:600;">רוצים מהר יותר? כתבו לנו בוואטסאפ</a>';
                 contactForm.reset();
                 submitBtn.style.display = 'none';
             } catch (error) {

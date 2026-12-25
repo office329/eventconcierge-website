@@ -1335,6 +1335,31 @@
     {"@context": "https://schema.org", "@type": "WebPage", "url": "https://eventconcierge.org/", "inLanguage": "he", "dateModified": "2026-12-04"}
     </script>
 <style>@media (max-width:860px){footer a{display:inline-block;padding:10px 4px;font-size:15px}}</style>
+<style>
+/* Hero short form + phone contact bar (2026-12-25), as on /wedding-manager/.
+   LAST in <head> on purpose: it overrides the float rules above. */
+.hero-form { max-width: 420px; margin: 4px 0 0; padding: 22px 22px 18px; box-shadow: 0 12px 30px rgba(0,0,0,0.35); }
+.hero-form input { margin-bottom: 12px; padding: 13px 14px; }
+.hero-form button { padding: 14px 20px; font-size: 1.05em; }
+.hero-form-title { margin: 0 0 12px; color: var(--accent-gold-bright); font-weight: 600; text-align: center; font-size: 1rem; }
+.mobile-cta { display: none; }
+@media (max-width: 860px) {
+    .hero-form { margin: 2px auto 0; padding: 16px 16px 14px; }
+    .hero-form input { margin-bottom: 10px; padding: 12px 14px; }
+    .hero-copy { padding-bottom: 86px; }
+    .mobile-cta {
+        display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 1001;
+        background: var(--primary-dark); border-top: 1px solid var(--glass-border);
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); gap: 10px;
+    }
+    .mobile-cta a { flex: 1; text-align: center; padding: 13px 8px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 1.02em; }
+    .mobile-cta-wa { background: linear-gradient(135deg, #C89B6F, #A97C52); color: var(--primary-dark); }
+    .mobile-cta-call { border: 1.5px solid var(--accent-gold); color: var(--accent-gold); }
+    .whatsapp-float { display: none !important; }
+    .accessibility-btn { bottom: 84px !important; }
+    body { padding-bottom: 76px; }
+}
+</style>
 </head>
 <body>
 
@@ -1373,7 +1398,19 @@
             </div>
             <h1>היוקרה האמיתית היא פשוט להיות נוכחים עם האנשים שאתם אוהבים.</h1>
             <p>Event Concierge מנהלת ומפיקה חתונות ואירועים פרטיים בישראל: אישורי הגעה, הושבה וניהול הערב בשטח, כדי להעניק לאורחים שלכם חוויית אירוח פרימיום, ולכם – שקט נפשי מוחלט.</p>
-            <a href="#contact" class="btn" aria-label="בואו נתחיל לתכנן את הרגע שלכם">בואו נתחיל לתכנן את הרגע שלכם</a>
+            <!-- Short form in the first screen (2026-12-25): the only form was at the
+                 foot of a long page. Same API as the form at #contact. -->
+            <div class="contact-form hero-form">
+                <form id="heroForm" method="POST" name="leads-hero">
+                    <p style="display:none" aria-hidden="true"><label>Don't fill this out: <input name="honeypot" tabindex="-1" autocomplete="off"></label></p>
+                    <p class="hero-form-title">בואו נבדוק אם התאריך שלכם פנוי</p>
+                    <input type="text" name="name" placeholder="שם" aria-label="הזן שם" autocomplete="name" required>
+                    <input type="tel" name="phone" id="heroPhone" placeholder="טלפון (10 ספרות)" aria-label="הזן מספר טלפון ליצירת קשר בן 10 ספרות" autocomplete="tel" inputmode="numeric" pattern="0(5[0-9]|7[0-9])[0-9]{7}|0[2-489][0-9]{7}" maxlength="10" minlength="9" title="מספר טלפון ישראלי, למשל 0541234567" required>
+                    <div id="heroPhoneError" style="color:#f44336; font-size:0.85em; margin-top:-6px; margin-bottom:10px; display:none;">אנא הזינו מספר טלפון תקני בן 10 ספרות</div>
+                    <button type="submit" id="heroSubmit">שלחו ונחזור אליכם</button>
+                    <div id="heroStatus" style="display:none; margin-top:12px; text-align:center;" aria-live="polite"></div>
+                </form>
+            </div>
         </div>
         <div class="hero-photo">
             <!-- The original was a 5472px, 1.7MB JPEG served to a 390px phone —
@@ -1743,7 +1780,7 @@
             <p style="margin-top: 18px; font-size: 0.78em; color: #6a6a6a; line-height: 1.9;">
                 ארטיום קוסטנקו · עוסק מורשה 320615982<br>
                 נחשול 16, ראש העין 4853308, ישראל<br>
-                <a href="tel:+972525853129" style="color: #6a6a6a; text-decoration: none;">052-585-3129</a>
+                <a href="tel:+972549964940" style="color: #6a6a6a; text-decoration: none;">054-996-4940</a>
             </p>
             <p style="margin-top: 14px; font-size: 0.85em;">בשיתוף עם <a href="https://www.instagram.com/peer_production/" target="_blank" rel="noopener" style="color: #888; text-decoration: underline;">@peer_production</a> באינסטגרם</p>
         </div>
@@ -2076,7 +2113,8 @@
                         });
                     }
                     formStatus.style.color = '#4CAF50';
-                    formStatus.textContent = 'הפרטים נשלחו בהצלחה! נחזור אליכם בהקדם.';
+                    formStatus.innerHTML = 'תודה! קיבלנו את הפרטים, ונחזור אליכם בוואטסאפ או בטלפון.'
+                    + '<a href="https://wa.me/972549964940?text=היי%20Event%20Concierge,%20השארתי%20פרטים%20באתר%20ואשמח%20לדבר" target="_blank" rel="noopener" style="display:block; margin-top:14px; padding:12px; border:1.5px solid var(--accent-gold); border-radius:8px; color:var(--accent-gold); text-decoration:none; font-weight:600;">רוצים מהר יותר? כתבו לנו בוואטסאפ</a>';
                     contactForm.reset();
                     submitBtn.style.display = 'none';
                 } else {
@@ -2164,5 +2202,56 @@
         revealElements.forEach(el => revealObserver.observe(el));
     </script>
 
+
+<!-- Phones only (2026-12-25): WhatsApp and a call one tap away. -->
+<div class="mobile-cta" aria-label="יצירת קשר מהירה">
+    <a href="https://wa.me/972549964940?text=היי%20Event%20Concierge,%20הגעתי%20דרך%20האתר%20ואשמח%20לשמוע%20בהקדם%20פרטים%20על%20ניהול%20אירוע" class="mobile-cta-wa" target="_blank" rel="noopener">וואטסאפ</a>
+    <a href="tel:+972549964940" class="mobile-cta-call">התקשרו אלינו</a>
+</div>
+<script>
+// Hero form (2026-12-25): same API, same bot check and the same
+// "only {ok:true} is a lead" rule as the #contact form handler above.
+(function () {
+    var form = document.getElementById('heroForm');
+    if (!form) return;
+    var btn = document.getElementById('heroSubmit'), status = document.getElementById('heroStatus');
+    var phone = document.getElementById('heroPhone'), err = document.getElementById('heroPhoneError');
+    var btnText = btn.textContent;
+    phone.addEventListener('input', function () { this.value = this.value.replace(/\D/g, ''); err.style.display = 'none'; });
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (!/^[0-9]{10}$/.test(phone.value)) { err.style.display = 'block'; phone.focus(); return; }
+        btn.disabled = true; btn.textContent = 'שולח...';
+        status.style.display = 'block'; status.style.color = 'var(--accent-gold)'; status.textContent = 'שולח את הפרטים, אנא המתן...';
+        try {
+            var attr = (typeof ecAttribution === 'function') ? ecAttribution() : {};
+            var response = await fetch('https://app.eventconcierge.org/api/lead', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(Object.assign(Object.fromEntries(new FormData(form)), attr))
+            });
+            if (!response.ok) throw new Error('שגיאה בשליחה');
+            var leadStored = false;
+            try { leadStored = (await response.clone().json())?.ok === true; } catch (_) { leadStored = false; }
+            if (leadStored && typeof fbq === 'function') fbq('track', 'Lead');
+            if (leadStored && typeof gtag === 'function') {
+                gtag('event', 'generate_lead', { event_category: 'contact', event_label: 'home_hero_form', method: 'form', currency: 'ILS', value: 1 });
+            }
+            status.style.color = '#4CAF50';
+            status.innerHTML = 'תודה! קיבלנו את הפרטים, ונחזור אליכם בוואטסאפ או בטלפון.'
+                + '<a href="https://wa.me/972549964940?text=היי%20Event%20Concierge,%20השארתי%20פרטים%20באתר%20ואשמח%20לדבר" target="_blank" rel="noopener" style="display:block; margin-top:14px; padding:12px; border:1.5px solid var(--accent-gold); border-radius:8px; color:var(--accent-gold); text-decoration:none; font-weight:600;">רוצים מהר יותר? כתבו לנו בוואטסאפ</a>';
+            form.reset(); btn.style.display = 'none';
+        } catch (error) {
+            status.style.color = '#f44336';
+            status.innerHTML = 'לא הצלחנו לשלוח את הפרטים. אפשר לכתוב לנו ישירות ב<a href="https://wa.me/972549964940" style="color:var(--accent-gold); text-decoration:underline;">וואטסאפ</a>.';
+            btn.disabled = false; btn.textContent = btnText;
+        }
+    });
+    document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
+        a.addEventListener('click', function () {
+            if (typeof gtag === 'function') gtag('event', 'contact_call', { event_category: 'contact', event_label: 'call_click', method: 'phone' });
+        });
+    });
+})();
+</script>
 </body>
 </html>
