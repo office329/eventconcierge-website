@@ -1356,7 +1356,9 @@
     .mobile-cta-wa { background: linear-gradient(135deg, #C89B6F, #A97C52); color: var(--primary-dark); }
     .mobile-cta-call { border: 1.5px solid var(--accent-gold); color: var(--accent-gold); }
     .whatsapp-float { display: none !important; }
-    .accessibility-btn { bottom: 84px !important; }
+    /* The bar owns the bottom strip, so the accessibility button moves to the
+       empty left end of the fixed nav. */
+    .accessibility-btn { top: 14px !important; bottom: auto !important; left: 12px !important; right: auto !important; width: 40px !important; height: 40px !important; z-index: 1002; }
     body { padding-bottom: 76px; }
 }
 </style>
