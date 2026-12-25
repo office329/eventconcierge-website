@@ -1362,6 +1362,24 @@
     body { padding-bottom: 76px; }
 }
 </style>
+<style>
+/* Home clean-up (2026-12-25): one row of three service cards; reviews stacked
+   on a phone instead of a sideways strip. */
+.svc-cards { gap: 30px; margin-top: 10px; }
+.svc-cards .card { display: flex; flex-direction: column; }
+.svc-cards .card-content { display: flex; flex-direction: column; flex: 1; padding: 26px 26px 24px; }
+.svc-cards .card-img { height: 220px; }
+.svc-cards .svc-more { margin-top: auto; padding-top: 16px; color: var(--accent-gold); text-decoration: none; font-size: 0.95em; }
+.svc-cards .svc-more:hover { text-decoration: underline; }
+@media (max-width: 899px) {
+    .svc-cards { grid-template-columns: 1fr; gap: 16px; }
+    .svc-cards .card-img { height: 170px; }
+    .svc-cards .card-content { padding: 20px 20px 18px; }
+    .svc-cards .card p { font-size: 1em; }
+    .testimonial-slider { display: grid; grid-template-columns: 1fr; overflow: visible; gap: 14px; padding: 18px 0 6px; }
+    .testimonial-slider .testimonial-card { flex: none; width: auto; }
+}
+</style>
 </head>
 <body>
 
@@ -1433,169 +1451,62 @@
 
 
     <section id="about" class="section">
-        <!-- The copy here is the owner's and is not rewritten without being
-             asked. The middle card is the one exception, rewritten on request
-             (2026-08-22) to lead with the person rather than the package: a
-             dedicated professional who is across every detail and is in the
-             room on the night. Everything else is verbatim, and has only been
-             re-housed: first out of three dense centred paragraphs into a lead
-             plus three headed ideas, and now out of three equal columns of
-             running text into cards.
-
-             The cards (2026-08-22: an invitation suite, inset double hairline,
-             stagger) were un-boxed on 2026-09-08 — the visual review counted 28
-             bordered blocks on the page, and when everything is a box nothing
-             stands out. The ornament rule above each heading stays; it is what
-             separates the three. Boxes remain only where things are compared:
-             the service lists and the reviews. -->
-        <div class="container" data-aos="fade-up" style="max-width: 980px;">
+        <!-- 2026-12-25, owner's ask ("too busy", "clean it all", "the core idea
+             must come through"): the three sections that followed the hero -
+             three idea cards, three photo cards in a swipe strip, three service
+             lists - said "RSVP, seating, a manager on the night" three times.
+             They are now ONE row of three services, each a real photo, two lines
+             and its page. The lead sentence above them is the owner's, verbatim.
+             The full lists live on each service's own page. -->
+        <div class="container" data-aos="fade-up" style="max-width: 1100px;">
             <div class="about-head">
                 <h2 class="section-title">אמנות האירוח</h2>
-                <!-- The 15 years are an ADVERB here, not a claim of their own.
-                     They arrived on 2026-08-22 as a separate gold footnote
-                     ("מעל 15 שנות ניהול והפקת אירועים עומדות מאחורי ערב כזה — אירועי
-                     בוטיק, בעברית וברוסית"), which the owner cut on 2026-08-24: a
-                     credential announced on its own line reads as a boast, which
-                     is what voice.md forbids. Folded into the sentence that was
-                     already there, the number backs the promise instead of
-                     competing with it. Do not restore the standalone line. -->
                 <p class="about-lead">
                     כל אורח שהזמנתם הוא עולם ומלואו. חמש עשרה שנה אנחנו הפנים שלכם מול
                 האורחים והספקים, כדי שאתם תוכלו פשוט להיות נוכחים ברגע, לחגוג ולארח באלגנטיות.
                 </p>
             </div>
-            <!-- data-aos is on the GRID, never on .about-item. The reveal rule
-                 `.js-on [data-aos].aos-animate` sets `transform: none` at
-                 (0,3,0), which outranks any element-level hover or offset —
-                 putting it on the cards would silently kill both the stagger
-                 and the lift. -->
-            <div class="about-grid" data-aos="fade-up">
-                <div class="about-item">
-                    <div class="orn" aria-hidden="true"><span>&#9670;</span></div>
-                    <h3>אפס התעסקות מצדכם</h3>
-                    <p>מאישורי הגעה והושבה מוקפדת ועד לבניית תפריט שף וניהול זרימת המנות בשטח. החיבור ההדוק בין המטבח לצוות הניהול מבטיח סנכרון מושלם — אתם באים רק כדי לחגוג.</p>
-                </div>
-                <div class="about-item">
-                    <div class="orn" aria-hidden="true"><span>&#9670;</span></div>
-                    <h3>איש מקצוע צמוד, ששולט בכל פרט</h3>
-                    <p>איש מקצוע אחד מלווה אתכם מהפגישה הראשונה ועד אחרון האורחים — מכיר את לוח הזמנים, את הספקים ואת הבקשות של המשפחה, ונמצא איתכם באולם ביום האירוע. <strong>הכל עובר דרכו</strong> — אתם לא מסבירים את עצמכם מחדש לכל ספק, ולא מתאמים ביניהם בעצמכם.</p>
-                </div>
-                <div class="about-item">
-                    <div class="orn" aria-hidden="true"><span>&#9670;</span></div>
-                    <h3>תשומת לב לכל אורח</h3>
-                    <p>ביום האירוע תשומת הלב המלאה שלנו מופנית אליהם: החל מהכוונה אישית למקומות הישיבה, דרך דאגה למנות מיוחדות, ועד למענה אישי ודיסקרטי לכל בקשה.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="services" class="section" style="background-color: transparent;">
-        <div class="container" data-aos="fade-up">
-            <h2 class="section-title">הסטנדרט שלנו - השקט שלכם.</h2>
-            <!-- On a phone these three are ONE swipe strip (review finding 3,
-                 accepted 2026-09-08): stacked, they were 42% of the page —
-                 three identical rectangles in a column. Same recipe as the
-                 reviews strip, so the two feel like one page. From 900px the
-                 same markup is the three-column grid it always was.
-
-                 The per-card data-aos was dropped: the reveal's translateY on a
-                 card inside a horizontal scroller adds vertical overflow to the
-                 strip. The section's own fade-up still reveals it as a whole. -->
-            <div class="grid-3 service-strip">
-                <div class="card">
+            <div id="services" class="grid-3 svc-cards">
+                <div class="card" id="svc-management">
                     <picture>
                         <source type="image/webp" srcset="./img/ceremony-bw-640w.webp 640w, ./img/ceremony-bw-1024w.webp 1024w" sizes="(max-width: 860px) 100vw, 33vw">
                         <img src="./img/ceremony-bw-1024w.jpg" srcset="./img/ceremony-bw-640w.jpg 640w, ./img/ceremony-bw-1024w.jpg 1024w" sizes="(max-width: 860px) 100vw, 33vw"
                              width="1600" height="1066" alt="רגע בטקס, האורחים סביב הזוג" class="card-img" loading="lazy" decoding="async">
                     </picture>
                     <div class="card-content">
-                        <h3>תקשורת אישית ואלגנטית</h3>
-                        <p>אנחנו לא "עוד מערכת אוטומטית". ניהול אישורי ההגעה נעשה בצורה אנושית, חמה ומכבדת, תוך עבודה מול האורחים שלכם ברגישות שיא. אנחנו מוודאים ב-100% מי מגיע, אוספים העדפות תזונה (טבעוני/צליאק) ודואגים שכל מוזמן ירגיש רצוי ומוערך עוד לפני שהאירוע התחיל.</p>
+                        <h3>ניהול האירוע</h3>
+                        <p>איש מקצוע אחד מלווה אתכם מהפגישה הראשונה ועד אחרון האורחים, ונמצא איתכם באולם ביום האירוע. <strong>הכל עובר דרכו</strong>, ואתם חוגגים.</p>
+                        <a class="svc-more" href="/wedding-manager/">מה עושה מנהל אירוע ביום החתונה ›</a>
                     </div>
                 </div>
-                <div class="card">
-                    <picture>
-                        <source type="image/webp" srcset="./img/seating-640w.webp 640w, ./img/seating-1024w.webp 1024w, ./img/seating-1920w.webp 1920w" sizes="(max-width: 860px) 100vw, 33vw">
-                        <img src="./img/seating-1024w.jpg" srcset="./img/seating-640w.jpg 640w, ./img/seating-1024w.jpg 1024w, ./img/seating-1920w.jpg 1920w" sizes="(max-width: 860px) 100vw, 33vw"
-                             width="5472" height="3648" alt="שולחן ארוך ערוך במלואו, הושבה מתוכננת" class="card-img" loading="lazy" decoding="async">
-                    </picture>
-                    <div class="card-content">
-                        <h3>הושבה חכמה וזורמת</h3>
-                        <p>בחתונות בטבע או בצהריים, הדינמיקה שונה ומשוחררת יותר, אבל רגע הארוחה קריטי. תכנון הושבה מוקפד מוודא שאף כסא לא יישאר יתום. ביום האירוע, דיילות ההושבה שלנו, לבושות באלגנטיות, ילוו בחיוך כל אורח למקומו – במקצועיות של מסעדת מישלן וביחס של משפחה.</p>
-                    </div>
-                </div>
-                <div class="card">
+                <div class="card" id="svc-rsvp">
                     <picture>
                         <source type="image/webp" srcset="./img/checklist-640w.webp 640w, ./img/checklist-1024w.webp 1024w" sizes="(max-width: 860px) 100vw, 33vw">
                         <img src="./img/checklist-1024w.jpg" srcset="./img/checklist-640w.jpg 640w, ./img/checklist-1024w.jpg 1024w" sizes="(max-width: 860px) 100vw, 33vw"
                              width="1400" height="932" alt="ניהול רשימות ובקרה קפדנית לקראת האירוע" class="card-img" loading="lazy" decoding="async">
                     </picture>
                     <div class="card-content">
-                        <h3>נוכחות מנהל אירועים בשטח</h3>
-                        <p>מהרגע שהאורח הראשון חונה ועד אחרון הרוקדים. מנהל שטח צמוד שדואג לקבלת הפנים, זרימת האלכוהול, תקינות המנות, ופתרון שקט לכל תקלה — לרוב עוד לפני שידעתם שקרתה. אנחנו הפילטר שמפריד ביניכם לבין כאב הראש, משאירים לכם תפקיד אחד בלבד: ליהנות, לרקוד, ולחגוג את היום שלכם בשמש.</p>
+                        <h3>אישורי הגעה</h3>
+                        <p>פנייה אישית לכל מוזמן בוואטסאפ, ווידוא של 100% מהרשימה ודוח אורחים מעודכן אצלכם. אפשר לקחת רק אותו, ולהוסיף הושבה ודיילות.</p>
+                        <a class="svc-more" href="/rsvp/">איך עובדים אישורי ההגעה ›</a>
                     </div>
                 </div>
-            </div>
-            <p class="swipe-hint" aria-hidden="true">גללו לצדדים &larr;</p>
-            <!-- The three cards above say how it feels. This says what it is.
-                 Every competitor publishes a list like this and we did not, so a
-                 couple comparing us to a ₪5,000 day-of producer was comparing an
-                 itemised page to atmosphere. Straight from SERVICE_DESCRIPTIONS.md. -->
-            <h3 class="section-title includes-title">מה אנחנו לוקחים על עצמנו</h3>
-            <div class="includes-wrap" data-aos="fade-up">
-                <div class="includes-col" id="svc-management">
-                    <h4>ניהול אירוע</h4>
-                    <p style="color: var(--warm-earth); margin: -6px 0 0; font-size: 0.95em;">אתם מחליטים, אנחנו מבצעים.</p>
-                    <ul>
-                        <li>פגישת היכרות ותכנון מוקדם</li>
-                        <li>בניית לוח זמנים מדויק ליום האירוע</li>
-                        <li>תיאום מלא מול כל הספקים</li>
-                        <li>נוכחות מלאה ביום האירוע</li>
-                    </ul>
-                    <a class="svc-more" href="/wedding-manager/">מה עושה מנהל אירוע ביום החתונה ›</a>
-                </div>
-                <div class="includes-col" id="svc-production">
-                    <h4>הפקה מלאה</h4>
-                    <p style="color: var(--warm-earth); margin: -6px 0 0; font-size: 0.95em;">מהחלום ועד המציאות — אנחנו מטפלים בהכל.</p>
-                    <ul>
-                        <li>קונספט ועיצוב</li>
-                        <li>איתור וניהול ספקים</li>
-                        <li>ניהול תקציב שוטף</li>
-                        <li>לוגיסטיקה ותיאום מלא</li>
-                    </ul>
-                    <p class="rollup">שירות כולל ניהול האירוע</p>
-                    <a class="svc-more" href="/wedding-production/">הפקת חתונה מלאה, שלב אחר שלב ›</a>
-                </div>
-                <div class="includes-col" id="svc-rsvp">
-                    <h4>אישורי הגעה</h4>
-                    <p style="color: var(--warm-earth); margin: -6px 0 0; font-size: 0.95em;">כל מוזמן, אחד־אחד.</p>
-                    <ul>
-                    <!-- Two lines changed 2026-08-22 to name the channel and the
-                         deliverable, because the ads promise both by name and the
-                         card described only the outcome. Deliberately still no
-                         "בוט" — voice.md forbids the word to couples, and the
-                         owner's call (2026-08-22) was that the ad changes to match
-                         the site, not the reverse. -->
-                        <li>פנייה אישית ומכבדת לכל מוזמן, בוואטסאפ</li>
-                        <li>ווידוא של 100% מהרשימה — מי מגיע, וכמה</li>
-                        <li>איסוף העדפות ומגבלות תזונה — טבעוני, צליאק, אלרגיות</li>
-                        <li>תזכורות למי שטרם השיב, בלי להציק</li>
-                        <li>תזכורת ביום האירוע עם קישור ניווט</li>
-                        <li>מענה לשאלות של האורחים לאורך כל הדרך</li>
-                        <li>דוח אורחים מעודכן אצלכם בזמן אמת</li>
-                    </ul>
-                    <p class="rollup">שירות עצמאי — אפשר לקחת רק אותו.<br>
-                        <span style="opacity:.85">שדרוג: סידורי הושבה ודיילות ההושבה ביום האירוע.</span></p>
-                    <a class="svc-more" href="/rsvp/">איך עובדים אישורי ההגעה ›</a>
+                <div class="card" id="svc-production">
+                    <picture>
+                        <source type="image/webp" srcset="./img/seating-640w.webp 640w, ./img/seating-1024w.webp 1024w, ./img/seating-1920w.webp 1920w" sizes="(max-width: 860px) 100vw, 33vw">
+                        <img src="./img/seating-1024w.jpg" srcset="./img/seating-640w.jpg 640w, ./img/seating-1024w.jpg 1024w, ./img/seating-1920w.jpg 1920w" sizes="(max-width: 860px) 100vw, 33vw"
+                             width="5472" height="3648" alt="שולחן ארוך ערוך במלואו, הושבה מתוכננת" class="card-img" loading="lazy" decoding="async">
+                    </picture>
+                    <div class="card-content">
+                        <h3>הפקה מלאה</h3>
+                        <p>קונספט ועיצוב, איתור וניהול ספקים, תקציב ולוגיסטיקה. השירות כולל את ניהול האירוע ביום עצמו.</p>
+                        <a class="svc-more" href="/wedding-production/">הפקת חתונה מלאה, שלב אחר שלב ›</a>
+                    </div>
                 </div>
             </div>
             <p class="includes-note">
                 בשיחת ההיכרות נבין מה אתם צריכים ונתאים את ההיקף — היא חינם ולא מחייבת.
             </p>
-
-            <!-- A reader who just finished the three service cards has formed an
-                 opinion and had nowhere to act on it — the only CTA was in the
-                 hero, above everything that justifies it. -->
             <div class="section-cta">
                 <a href="#contact" class="btn">בואו נבדוק אם התאריך שלכם פנוי</a>
             </div>
@@ -1621,20 +1532,18 @@
                  by its edge only. From 900px, a three-column row. -->
             <div class="testimonial-slider" aria-label="המלצות של זוגות">
                 <div class="testimonial-card">
-                    <p>הוא היה סבלני, קשוב ונעים לאורך כל התהליך, ותמיד הרגשנו שאפשר לפנות אליו ולהתייעץ בלי להרגיש שאנחנו מציקים. מבחינתנו זה היה הרבה מעבר למישהו שרק &ldquo;מפיק אירוע&rdquo;, אלא מישהו שבאמת ליווה אותנו ועזר לנו לעבור את כל התהליך בצורה הרבה יותר רגועה ונוחה.</p>
+                    <p>מבחינתנו זה היה הרבה מעבר למישהו שרק &ldquo;מפיק אירוע&rdquo;, אלא מישהו שבאמת ליווה אותנו ועזר לנו לעבור את כל התהליך בצורה הרבה יותר רגועה ונוחה.</p>
                     <div class="testimonial-author">מאשה וג'ורדנו</div>
                 </div>
                 <div class="testimonial-card">
-                    <p>מה שהכי הרגיע אותנו מהרגע הראשון הייתה התחושה שיש על מי לסמוך ושמישהו באמת מנהל את העניינים בצורה הכי מקצועית שיש. ביום האירוע עצמו, בזכות ההפקה, אנחנו והאנשים הכי חשובים לנו פשוט יכולנו לשחרר, לחגוג וליהנות מכל שנייה בלי שום דאגות.</p>
+                    <p>ביום האירוע עצמו, בזכות ההפקה, אנחנו והאנשים הכי חשובים לנו פשוט יכולנו לשחרר, לחגוג וליהנות מכל שנייה בלי שום דאגות.</p>
                     <div class="testimonial-author">גלינה ואלכס</div>
                 </div>
                 <div class="testimonial-card">
-                    <p>ארטיום סייע לנו בהפקת החתונה — החל מחתימת החוזה מול האולם ועד לבחירת ספקים לכל דבר שחשבנו עליו. הוא היה זמין, ותמיד השקיע מאמץ וזמן בכל דבר שביקשנו ממנו. איזה כיף שיש ארטיום.</p>
+                    <p>הוא היה זמין, ותמיד השקיע מאמץ וזמן בכל דבר שביקשנו ממנו. איזה כיף שיש ארטיום.</p>
                     <div class="testimonial-author">נתי ובר</div>
                 </div>
             </div>
-            <p class="swipe-hint" aria-hidden="true">גללו לצדדים &larr;</p>
-
             <details class="review-full">
                 <summary>לקריאת ההמלצות המלאות</summary>
                 <div class="review-block">
@@ -1657,20 +1566,9 @@
                     <div class="testimonial-author">נתי ובר</div>
                 </div>
             </details>
-            <div class="section-cta">
-                <a href="#contact" class="btn">נשמח להכיר אתכם</a>
-            </div>
         </div>
     </section>
 
-    <section class="promise-section">
-        <div class="container reveal">
-            <div class="promise-content">
-                <span class="promise-badge">ההבטחה שלנו</span>
-                <h2 style="font-weight: 300; font-size: 2em;">ההבטחה שלנו אליכם פשוטה: אנחנו מנצחים על כל פרט ופרט מאחורי הקלעים, כדי להעניק לכם חופש מוחלט!</h2>
-            </div>
-        </div>
-    </section>
 
     <!-- Every answer here is drawn from eventconcierge-materials/sales-process.md
          and the service copy above. Nothing invented, and no price by the
